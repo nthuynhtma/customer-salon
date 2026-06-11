@@ -25,7 +25,7 @@ function NativeTabLayout() {
         <Label>AI</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="booking">
-        <Icon sf={{ default: "calendar", selected: "calendar.fill" }} />
+        <Icon sf={{ default: "calendar", selected: "calendar" }} />
         <Label>Book</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="rewards">
