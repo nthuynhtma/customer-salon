@@ -1,3 +1,57 @@
+export type MembershipTier = "Gold" | "Silver" | "Platinum";
+
+export type DemoAccount = {
+  id: string;
+  name: string;
+  firstName: string;
+  email: string;
+  password: string;
+  membership: MembershipTier;
+  preferredService: string;
+  points: number;
+  beautyScore: number;
+  initials: string;
+};
+
+export const DEMO_ACCOUNTS: DemoAccount[] = [
+  {
+    id: "sarah",
+    name: "Sarah Nguyen",
+    firstName: "Sarah",
+    email: "sarah@seene.ai",
+    password: "123456",
+    membership: "Gold",
+    preferredService: "Hair Coloring",
+    points: 8450,
+    beautyScore: 84,
+    initials: "SN",
+  },
+  {
+    id: "emily",
+    name: "Emily Johnson",
+    firstName: "Emily",
+    email: "emily@seene.ai",
+    password: "123456",
+    membership: "Silver",
+    preferredService: "Blow Dry & Style",
+    points: 3200,
+    beautyScore: 76,
+    initials: "EJ",
+  },
+  {
+    id: "fatima",
+    name: "Fatima Al Mansoori",
+    firstName: "Fatima",
+    email: "fatima@seene.ai",
+    password: "123456",
+    membership: "Platinum",
+    preferredService: "Signature Treatment",
+    points: 15800,
+    beautyScore: 92,
+    initials: "FA",
+  },
+];
+
 export const USER = {
   name: "Sarah Nguyen",
   firstName: "Sarah",
