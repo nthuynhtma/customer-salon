@@ -1,0 +1,485 @@
+Build a mobile-first React Native style application called:
+
+SEENE AI Beauty App
+
+This is an investor demo and customer experience prototype.
+
+The app should feel like:
+
+* Apple Health
+* Oura
+* Sephora
+* Calm
+
+combined into an AI-powered beauty companion.
+
+IMPORTANT:
+
+This is NOT a salon booking app.
+
+This is an AI-native beauty companion that understands customers and proactively guides their beauty journey.
+
+Use:
+
+* React
+* TypeScript
+* Tailwind
+* Mobile-first layout
+* iPhone 15 Pro viewport
+* Bottom Tab Navigation
+* Mock JSON Data
+* Smooth animations
+* Premium luxury design
+
+Theme:
+
+* Ivory
+* Beige
+* Soft Gold
+* Dark Plum
+
+Rounded cards.
+Elegant spacing.
+Premium typography.
+
+---
+
+MOCK USER
+
+Sarah Nguyen
+
+32 years old
+
+Gold Member
+
+Preferred Stylist:
+Anna
+
+Preferred Time:
+Friday Afternoon
+
+Hair Color:
+Cool Brown
+
+Last Coloring:
+45 days ago
+
+Hair Condition:
+Dry Ends
+
+Beauty Score:
+84
+
+Points:
+8450
+
+---
+
+BOTTOM TABS
+
+1. Home
+
+2. Beauty
+
+3. AI Advisor
+
+4. Booking
+
+5. Rewards
+
+---
+
+SCREEN 1
+HOME
+
+Header:
+
+Good Afternoon Sarah
+
+Subtitle:
+
+Your beauty journey is powered by AI.
+
+---
+
+Section:
+
+Beauty Score
+
+Large circular score
+
+84/100
+
+Breakdown:
+
+Hair Health 88
+
+Hydration 82
+
+Color Retention 80
+
+Maintenance 86
+
+---
+
+Section:
+
+AI Insight
+
+Card:
+
+Your color retention is starting to fade.
+
+Recommended action:
+
+Book a touch-up within 7 days.
+
+---
+
+Section:
+
+Next Recommended Service
+
+Card
+
+Root Touch-Up
+
+95% Match
+
+Reason:
+
+45 days since last coloring.
+
+Duration:
+
+90 minutes
+
+Price:
+
+AED 350
+
+Button:
+
+Book Now
+
+---
+
+Section:
+
+Upcoming Appointment
+
+Empty State:
+
+No upcoming appointments.
+
+Button:
+
+Schedule Appointment
+
+---
+
+SCREEN 2
+BEAUTY
+
+Top tabs:
+
+Hair
+
+Preferences
+
+Timeline
+
+---
+
+Hair Profile
+
+Current Color
+
+Cool Brown
+
+Hair Length
+
+Medium
+
+Damage Level
+
+Medium
+
+Hydration
+
+Low
+
+Goals
+
+* Shine
+* Repair
+* Color Protection
+
+---
+
+Preferences
+
+Preferred Stylist
+
+Anna
+
+Preferred Branch
+
+Dubai Marina
+
+Preferred Time
+
+Friday Afternoon
+
+Favorite Services
+
+* Coloring
+* Hair Treatment
+
+Favorite Products
+
+* Shampoo
+* Conditioner
+
+---
+
+Beauty Timeline
+
+Scrollable timeline
+
+May 1
+
+Hair Coloring
+
+March 10
+
+Repair Treatment
+
+January 20
+
+Color Refresh
+
+Each item shows:
+
+Date
+
+Stylist
+
+Notes
+
+Results
+
+---
+
+SCREEN 3
+AI ADVISOR
+
+Chat Interface
+
+Modern ChatGPT style.
+
+Title:
+
+Beauty AI
+
+Suggested Prompts:
+
+What should I do for my hair this month?
+
+Recommend a treatment.
+
+How can I improve my beauty score?
+
+Which products should I use?
+
+---
+
+Mock AI Responses
+
+Use realistic responses.
+
+Example:
+
+Based on your profile, I recommend a Root Touch-Up and Deep Hydration Treatment because your last coloring session was 45 days ago and your hydration score is below optimal.
+
+---
+
+Below Chat:
+
+AI Recommendations
+
+Service Recommendations
+
+Product Recommendations
+
+Beauty Tips
+
+---
+
+SCREEN 4
+BOOKING
+
+AI Booking Assistant
+
+Chat-based booking experience.
+
+Input:
+
+Book me next Friday afternoon.
+
+---
+
+AI Response
+
+Available Appointments
+
+Friday
+
+2:00 PM
+
+3:00 PM
+
+4:00 PM
+
+---
+
+User selects slot.
+
+Show beautiful confirmation card.
+
+Appointment Confirmed
+
+Root Touch-Up
+
+Friday
+
+3:00 PM
+
+Stylist Anna
+
+Dubai Marina
+
+Duration 90 mins
+
+---
+
+Below:
+
+Upcoming Appointments
+
+Card View
+
+Service
+
+Date
+
+Time
+
+Stylist
+
+Branch
+
+Buttons:
+
+Reschedule
+
+Cancel
+
+---
+
+SCREEN 5
+REWARDS
+
+Membership Card
+
+Gold Member
+
+Luxury membership design.
+
+---
+
+Points Balance
+
+8450 Points
+
+Large number display.
+
+---
+
+Progress To Platinum
+
+Progress bar
+
+8450 / 10000
+
+---
+
+Rewards Catalog
+
+Free Hair Treatment
+
+5000 Points
+
+Product Voucher
+
+3000 Points
+
+VIP Upgrade
+
+8000 Points
+
+Exclusive Event Access
+
+10000 Points
+
+---
+
+Beauty Journal Section
+
+Before and After Photos
+
+Use placeholders.
+
+---
+
+Progress Tracking
+
+Show charts:
+
+Hair Health
+
+70 → 84
+
+Hydration
+
+65 → 82
+
+Color Retention
+
+72 → 89
+
+Use beautiful mobile charts.
+
+---
+
+GLOBAL REQUIREMENTS
+
+Every screen should contain AI-generated insights.
+
+The app should continuously feel like:
+
+"AI understands me."
+
+Avoid enterprise dashboards.
+
+Avoid admin screens.
+
+Avoid salon management features.
+
+Focus entirely on customer experience and personalization.
+
+Create realistic mock data.
+
+Add smooth transitions and premium mobile interactions.
+
+The final result should look like a luxury consumer mobile app ready for App Store screenshots.
