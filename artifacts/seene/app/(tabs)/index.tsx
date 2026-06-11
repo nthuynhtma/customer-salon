@@ -14,6 +14,10 @@ import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Circle } from "react-native-svg";
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { router } from "expo-router";
+
+import { useAuth } from "@/context/AuthContext";
+import { MembershipTier } from "@/constants/mockData";
 
 import { useColors } from "@/hooks/useColors";
 import {
@@ -129,11 +133,19 @@ function MetricBar({ label, score, color }: { label: string; score: number; colo
   );
 }
 
+const TIER_AVATAR_COLORS: Record<MembershipTier, [string, string, string]> = {
+  Gold: ["#D4AF6B", "#B8964E", "#8B6914"],
+  Silver: ["#CBD2D9", "#9AA5B4", "#627D98"],
+  Platinum: ["#8B5070", "#5C2A43", "#3D1A2E"],
+};
+
 export default function HomeScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = insets.bottom + 83;
+  const { user } = useAuth();
+  const account = user ?? { initials: "SN", membership: "Gold" as MembershipTier, firstName: USER.firstName };
 
   const handleBookNow = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
@@ -141,6 +153,11 @@ export default function HomeScreen() {
 
   const handleSchedule = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  };
+
+  const handleProfilePress = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    router.push("/profile");
   };
 
   return (
@@ -151,19 +168,26 @@ export default function HomeScreen() {
       >
         {/* Header */}
         <View style={styles.header}>
-          <View>
+          <View style={{ flex: 1, marginRight: 12 }}>
             <Text style={[styles.greeting, { color: colors.text, fontFamily: "CormorantGaramond_700Bold" }]}>
-              {getGreeting()}, {USER.firstName}
+              {getGreeting()}, {account.firstName}
             </Text>
             <Text style={[styles.subtitle, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
               Your beauty journey is powered by AI.
             </Text>
           </View>
-          <View style={[styles.memberBadge, { backgroundColor: colors.goldPale }]}>
-            <Text style={[styles.memberText, { color: colors.goldDeep, fontFamily: "Inter_600SemiBold" }]}>
-              {USER.membership}
-            </Text>
-          </View>
+          <TouchableOpacity onPress={handleProfilePress} activeOpacity={0.8}>
+            <LinearGradient
+              colors={TIER_AVATAR_COLORS[account.membership as MembershipTier]}
+              style={styles.avatarBtn}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+            >
+              <Text style={[styles.avatarInitials, { fontFamily: "CormorantGaramond_600SemiBold" }]}>
+                {"initials" in account ? account.initials : "SN"}
+              </Text>
+            </LinearGradient>
+          </TouchableOpacity>
         </View>
 
         {/* Beauty Score Card */}
@@ -294,16 +318,17 @@ const styles = StyleSheet.create({
     marginTop: 4,
     letterSpacing: 0.2,
   },
-  memberBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-    marginTop: 4,
+  avatarBtn: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  memberText: {
-    fontSize: 11,
-    letterSpacing: 1,
-    textTransform: "uppercase",
+  avatarInitials: {
+    fontSize: 15,
+    color: "#FFFFFF",
+    letterSpacing: 0.5,
   },
   card: {
     marginHorizontal: 16,

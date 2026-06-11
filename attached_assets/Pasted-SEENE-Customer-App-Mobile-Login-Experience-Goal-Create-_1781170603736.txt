@@ -1,0 +1,121 @@
+SEENE Customer App — Mobile Login Experience
+
+Goal
+
+Create a premium mobile login screen for the customer app. This is a demo environment, but the experience should feel like a real production application rather than a demo tool.
+
+Design Style
+
+* Luxury beauty brand aesthetic
+* Ivory, beige, soft gold, and plum gradient
+* Rounded cards and elegant typography
+* Mobile-first layout optimized for iPhone 15 Pro
+* Premium and minimal visual design
+
+Screen Content
+
+Header
+
+* Large SEENE logo
+* Title: "Your AI Beauty Companion"
+* Subtitle: "Personalized beauty powered by AI"
+
+Login Form
+
+Include a premium login card containing:
+
+* Email Address field
+* Password field
+* Show/Hide Password toggle
+* Remember Me checkbox
+* Forgot Password link
+* Primary button: "Sign In"
+
+Mock Credentials
+
+The application should validate against the following demo users:
+
+Sarah Nguyen
+
+* Email: [sarah@seene.ai](mailto:sarah@seene.ai)
+* Password: 123456
+
+Emily Johnson
+
+* Email: [emily@seene.ai](mailto:emily@seene.ai)
+* Password: 123456
+
+Fatima Al Mansoori
+
+* Email: [fatima@seene.ai](mailto:fatima@seene.ai)
+* Password: 123456
+
+Validation
+
+* Show inline validation for invalid email format.
+* Show error message for incorrect credentials.
+* Disable Sign In button while authentication is processing.
+
+Demo Authentication Behavior
+
+* Authentication is mocked locally.
+* Successful login should identify the matching customer profile.
+* Persist the logged-in customer in local storage.
+* Automatically restore the session when the app is reopened.
+
+Loading State
+
+After successful login:
+
+Display a premium transition screen for approximately 1 second.
+
+Content:
+
+* Animated SEENE logo
+* Soft glow effect behind logo
+* Text: "Preparing your AI beauty profile..."
+
+Then navigate to the Home screen.
+
+Logout Experience
+
+Add a logout feature accessible from Profile and Settings.
+
+When the user selects Logout:
+
+* Display a confirmation dialog.
+* Clear all session data.
+* Remove stored customer information.
+* Reset application state.
+* Redirect to Login screen.
+* Prevent navigation back to authenticated screens.
+
+Confirmation Dialog
+
+Title:
+"Sign Out"
+
+Message:
+"Are you sure you want to sign out of your SEENE account?"
+
+Actions:
+
+* Cancel
+* Sign Out
+
+Additional Touches
+
+* Subtle glow animation behind the logo
+* Soft haptic-style button interactions
+* Smooth page transitions
+* Elegant loading animations
+* Privacy-first AI caption at the bottom of the screen
+* Responsive layout for all modern mobile devices
+
+Expected Result
+
+* Premium luxury beauty brand login experience
+* Realistic production-style authentication flow
+* Persistent customer session
+* Seamless login and logout experience
+* Consistent SEENE branding throughout the application

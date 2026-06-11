@@ -34,8 +34,9 @@ function AuthGate() {
     if (isLoading) return;
     const onLogin = segments[0] === "login";
     const onLoading = segments[0] === "loading";
+    const onSigningOut = segments[0] === "signing-out";
 
-    if (!user && !onLogin && !onLoading) {
+    if (!user && !onLogin && !onLoading && !onSigningOut) {
       router.replace("/login");
     } else if (user && onLogin) {
       router.replace("/(tabs)");
@@ -63,6 +64,20 @@ function RootLayoutNav() {
           options={{
             headerShown: false,
             animation: "fade",
+          }}
+        />
+        <Stack.Screen
+          name="signing-out"
+          options={{
+            headerShown: false,
+            animation: "fade",
+          }}
+        />
+        <Stack.Screen
+          name="profile"
+          options={{
+            headerShown: false,
+            animation: "slide_from_right",
           }}
         />
         <Stack.Screen name="+not-found" />
