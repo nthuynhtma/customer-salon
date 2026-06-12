@@ -1,0 +1,88 @@
+Please review and fix the following UI and animation issues across the mobile application.
+
+Bug Fixes
+
+1. Bottom Navigation Bar Text Is Being Cut Off
+
+Issue:
+
+* Labels inside the bottom navigation bar are partially cut off or truncated.
+* Text does not fit properly within the navigation items.
+
+Requirements:
+
+* Ensure all navigation labels are fully visible.
+* Adjust navigation item height, padding, line-height, and font size if necessary.
+* Verify the layout on iPhone 15 Pro and smaller mobile devices.
+* Ensure the navigation bar respects safe area insets.
+* Prevent icons and labels from overlapping.
+* Maintain a clean, premium appearance consistent with the SEENE design system.
+
+Expected Result:
+
+* Navigation icons and labels are perfectly aligned.
+* No text clipping or truncation.
+* Responsive across all supported screen sizes.
+
+2. Booking Screen Time Slots Positioned Incorrectly
+
+Issue:
+
+* Available time slots are rendering above the instruction text:
+  "Select a time slot above"
+* The layout hierarchy is incorrect and creates a confusing user experience.
+
+Requirements:
+
+* Fix the layout so that all available time slots appear below the section title and instructional text.
+
+* Ensure the rendering order follows:
+
+  Select a Time
+  Select a time slot below
+  [Time Slot Grid]
+
+* Verify proper spacing between heading, description, and time slot buttons.
+
+* Ensure responsive behavior on all mobile screen sizes.
+
+Expected Result:
+
+* Time slots display underneath the instructional text.
+* Clean vertical layout with proper spacing and alignment.
+
+3. Points Balance Animation Displays Decimal Values
+
+Issue:
+
+* The Points Balance counter animation currently shows decimal values while counting.
+* Example:
+  1.4 → 2.7 → 3.9 → 4.8
+
+Requirements:
+
+* Animate only whole numbers during the counting effect.
+
+* Values should increment as integers only.
+
+* Example:
+  1 → 2 → 3 → 4 → 5
+
+* Use rounding, floor, or integer-based animation logic.
+
+* Final displayed value must remain accurate.
+
+* Maintain smooth animation performance.
+
+Expected Result:
+
+* Points Balance animation displays only integer values.
+* No decimal numbers appear during the transition.
+* Animation remains smooth and premium.
+
+Quality Assurance
+
+* Test all fixes on mobile viewports, especially iPhone 15 Pro dimensions.
+* Verify no regressions are introduced.
+* Maintain the existing SEENE luxury design language.
+* Ensure responsive behavior and accessibility standards are preserved.

@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -89,21 +89,24 @@ export default function RewardsScreen() {
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = insets.bottom + 83;
 
+  const [displayPoints, setDisplayPoints] = useState(0);
   const pointsAnim = useRef(new Animated.Value(0)).current;
   useEffect(() => {
+    const listenerId = pointsAnim.addListener(({ value }) => {
+      setDisplayPoints(Math.round(value));
+    });
     Animated.timing(pointsAnim, {
       toValue: USER.points,
       duration: 2000,
       useNativeDriver: false,
       easing: Easing.out(Easing.cubic),
       delay: 300,
-    }).start();
+    }).start(() => {
+      pointsAnim.removeListener(listenerId);
+      setDisplayPoints(USER.points);
+    });
+    return () => pointsAnim.removeListener(listenerId);
   }, []);
-
-  const animatedPoints = pointsAnim.interpolate({
-    inputRange: [0, USER.points],
-    outputRange: ["0", USER.points.toString()],
-  });
 
   const progressPercent = (USER.points / 10000) * 100;
   const progressAnim = useRef(new Animated.Value(0)).current;
@@ -168,11 +171,9 @@ export default function RewardsScreen() {
               <Text style={[styles.memberCardPointsLabel, { color: "#5A3A00", fontFamily: "Inter_400Regular" }]}>
                 POINTS BALANCE
               </Text>
-              <Animated.Text
-                style={[styles.memberCardPoints, { color: "#1C0E00", fontFamily: "Inter_700Bold" }]}
-              >
-                {animatedPoints}
-              </Animated.Text>
+              <Text style={[styles.memberCardPoints, { color: "#1C0E00", fontFamily: "Inter_700Bold" }]}>
+                {displayPoints.toLocaleString()}
+              </Text>
             </View>
             <View style={[styles.memberCardDecor, { backgroundColor: "rgba(255,255,255,0.15)" }]}>
               <Feather name="award" size={24} color="rgba(28,14,0,0.5)" />

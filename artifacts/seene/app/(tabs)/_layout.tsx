@@ -55,8 +55,9 @@ function ClassicTabLayout() {
           borderTopWidth: 1,
           borderTopColor: colors.border,
           elevation: 0,
-          height: isWeb ? 84 : 83,
-          paddingBottom: isWeb ? 34 : undefined,
+          height: isWeb ? 72 : 64,
+          paddingTop: 6,
+          paddingBottom: isWeb ? 16 : 6,
         },
         tabBarBackground: () =>
           isIOS ? (
@@ -76,8 +77,17 @@ function ClassicTabLayout() {
         tabBarLabelStyle: {
           fontFamily: "Inter_500Medium",
           fontSize: 10,
-          letterSpacing: 0.5,
-          marginBottom: 2,
+          letterSpacing: 0.3,
+          marginTop: 2,
+          marginBottom: 0,
+        },
+        tabBarItemStyle: {
+          paddingVertical: 0,
+          height: "100%",
+          justifyContent: "center",
+        },
+        tabBarIconStyle: {
+          marginBottom: 0,
         },
       }}
     >

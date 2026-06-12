@@ -80,8 +80,11 @@ export default function BookingScreen() {
 
   const SlotsWidget = () => (
     <View style={[styles.slotsWidget, { backgroundColor: colors.card }]}>
-      <Text style={[styles.slotsTitle, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
-        Friday — Available Slots
+      <Text style={[styles.slotsTitle, { color: colors.text, fontFamily: "CormorantGaramond_600SemiBold" }]}>
+        Select a Time
+      </Text>
+      <Text style={[styles.slotsSubtitle, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
+        Friday — select a time slot below
       </Text>
       <View style={styles.slotsRow}>
         {BOOKING_SLOTS.map((slot) => (
@@ -221,11 +224,8 @@ export default function BookingScreen() {
               <View style={{ paddingTop: 8 }}>
                 <ConfirmationCard />
               </View>
-            ) : null
-          }
-          ListFooterComponent={
-            bookingState === "slots_shown" ? (
-              <View style={{ paddingBottom: 8 }}>
+            ) : bookingState === "slots_shown" ? (
+              <View style={{ paddingTop: 8 }}>
                 <SlotsWidget />
               </View>
             ) : null
@@ -255,7 +255,7 @@ export default function BookingScreen() {
           )}
           {bookingState === "slots_shown" && (
             <Text style={[styles.hintText, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
-              Select a time slot above
+              Tap a time slot to confirm
             </Text>
           )}
           {bookingState === "confirmed" && (
@@ -359,7 +359,8 @@ const styles = StyleSheet.create({
   slotsWidget: {
     borderRadius: 16, padding: 16, marginHorizontal: 4, marginBottom: 4,
   },
-  slotsTitle: { fontSize: 12, letterSpacing: 0.5, marginBottom: 10 },
+  slotsTitle: { fontSize: 20, letterSpacing: 0.3, marginBottom: 4 },
+  slotsSubtitle: { fontSize: 13, marginBottom: 14 },
   slotsRow: { flexDirection: "row", gap: 10 },
   slotBtn: {
     flex: 1, borderWidth: 1.5, borderRadius: 12,
