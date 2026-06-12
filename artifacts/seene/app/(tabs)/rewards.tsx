@@ -87,7 +87,7 @@ export default function RewardsScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const topPad = Platform.OS === "web" ? 67 : insets.top;
-  const bottomPad = insets.bottom + 83;
+  const bottomPad = insets.bottom + 68;
 
   const [displayPoints, setDisplayPoints] = useState(0);
   const pointsAnim = useRef(new Animated.Value(0)).current;

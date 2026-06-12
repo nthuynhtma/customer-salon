@@ -143,7 +143,7 @@ export default function HomeScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const topPad = Platform.OS === "web" ? 67 : insets.top;
-  const bottomPad = insets.bottom + 83;
+  const bottomPad = insets.bottom + 68;
   const { user } = useAuth();
   const account = user ?? { initials: "SN", membership: "Gold" as MembershipTier, firstName: USER.firstName };
 

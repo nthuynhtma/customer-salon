@@ -231,7 +231,7 @@ export default function BeautyScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const topPad = Platform.OS === "web" ? 67 : insets.top;
-  const bottomPad = insets.bottom + 83;
+  const bottomPad = insets.bottom + 68;
   const [activeTab, setActiveTab] = useState<Tab>("hair");
 
   const tabs: { key: Tab; label: string }[] = [

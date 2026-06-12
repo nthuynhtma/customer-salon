@@ -5,7 +5,15 @@ import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
 import { SymbolView } from "expo-symbols";
 import { Feather } from "@expo/vector-icons";
 import React from "react";
-import { Platform, StyleSheet, View, useColorScheme } from "react-native";
+import {
+  Platform,
+  StyleSheet,
+  View,
+  Text,
+  TouchableOpacity,
+  useColorScheme,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColors } from "@/hooks/useColors";
 
@@ -36,59 +44,139 @@ function NativeTabLayout() {
   );
 }
 
-function ClassicTabLayout() {
+export const TAB_BAR_CONTENT_HEIGHT = 58;
+
+function SEENETabBar({
+  state,
+  descriptors,
+  navigation,
+}: {
+  state: any;
+  descriptors: any;
+  navigation: any;
+}) {
   const colors = useColors();
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
+  const insets = useSafeAreaInsets();
   const isIOS = Platform.OS === "ios";
   const isWeb = Platform.OS === "web";
+  const isDark = useColorScheme() === "dark";
+
+  const bottomInset = isWeb ? 16 : insets.bottom;
+  const barHeight = TAB_BAR_CONTENT_HEIGHT + bottomInset;
+
+  return (
+    <View
+      style={[
+        styles.bar,
+        {
+          height: barHeight,
+          backgroundColor: isIOS ? "transparent" : colors.background,
+          borderTopColor: colors.border,
+        },
+      ]}
+    >
+      {isIOS && (
+        <BlurView
+          intensity={80}
+          tint={isDark ? "dark" : "light"}
+          style={StyleSheet.absoluteFill}
+        />
+      )}
+
+      {state.routes.map((route: any, index: number) => {
+        const { options } = descriptors[route.key];
+        const label: string = options.title ?? route.name;
+        const isFocused: boolean = state.index === index;
+        const color = isFocused ? colors.plum : colors.mutedForeground;
+
+        const onPress = () => {
+          const event = navigation.emit({
+            type: "tabPress",
+            target: route.key,
+            canPreventDefault: true,
+          });
+          if (!isFocused && !event.defaultPrevented) {
+            navigation.navigate(route.name, route.params);
+          }
+        };
+
+        return (
+          <TouchableOpacity
+            key={route.key}
+            accessibilityRole="button"
+            accessibilityState={isFocused ? { selected: true } : {}}
+            onPress={onPress}
+            style={[styles.item, { paddingBottom: bottomInset }]}
+            activeOpacity={0.7}
+          >
+            <View style={styles.iconWrap}>
+              {options.tabBarIcon?.({
+                color,
+                focused: isFocused,
+                size: 22,
+              })}
+            </View>
+            <Text
+              style={[
+                styles.label,
+                { color, fontFamily: "Inter_500Medium" },
+              ]}
+              numberOfLines={1}
+              allowFontScaling={false}
+            >
+              {label}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+}
+
+const ICON_SIZE = 22;
+
+const styles = StyleSheet.create({
+  bar: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    flexDirection: "row",
+    borderTopWidth: StyleSheet.hairlineWidth,
+    elevation: 0,
+    overflow: "visible",
+  },
+  item: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "flex-start",
+    paddingTop: 10,
+  },
+  iconWrap: {
+    width: ICON_SIZE,
+    height: ICON_SIZE,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 4,
+  },
+  label: {
+    fontSize: 10,
+    lineHeight: 14,
+    letterSpacing: 0.3,
+    includeFontPadding: false,
+    textAlignVertical: "center",
+  },
+});
+
+function ClassicTabLayout() {
+  const colors = useColors();
+  const isIOS = Platform.OS === "ios";
 
   return (
     <Tabs
+      tabBar={(props) => <SEENETabBar {...props} />}
       screenOptions={{
-        tabBarActiveTintColor: colors.plum,
-        tabBarInactiveTintColor: colors.mutedForeground,
         headerShown: false,
-        tabBarStyle: {
-          position: "absolute",
-          backgroundColor: isIOS ? "transparent" : colors.background,
-          borderTopWidth: 1,
-          borderTopColor: colors.border,
-          elevation: 0,
-          height: isWeb ? 72 : 64,
-          paddingTop: 6,
-          paddingBottom: isWeb ? 16 : 6,
-        },
-        tabBarBackground: () =>
-          isIOS ? (
-            <BlurView
-              intensity={80}
-              tint={isDark ? "dark" : "light"}
-              style={StyleSheet.absoluteFill}
-            />
-          ) : isWeb ? (
-            <View
-              style={[
-                StyleSheet.absoluteFill,
-                { backgroundColor: colors.background },
-              ]}
-            />
-          ) : null,
-        tabBarLabelStyle: {
-          fontFamily: "Inter_500Medium",
-          fontSize: 10,
-          letterSpacing: 0.3,
-          marginTop: 2,
-          marginBottom: 0,
-        },
-        tabBarItemStyle: {
-          paddingVertical: 0,
-          height: "100%",
-          justifyContent: "center",
-        },
-        tabBarIconStyle: {
-          marginBottom: 0,
-        },
       }}
     >
       <Tabs.Screen
