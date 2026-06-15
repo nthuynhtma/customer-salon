@@ -30,18 +30,18 @@ function HairTab() {
     <ScrollView showsVerticalScrollIndicator={false}>
       {/* AI Insight */}
       <LinearGradient
-        colors={[colors.plum, colors.plumMid]}
+        colors={[colors.secondary, colors.goldLight]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.aiCard}
       >
         <View style={styles.aiCardHeader}>
-          <Feather name="zap" size={14} color={colors.goldLight} />
-          <Text style={[styles.aiCardTag, { color: colors.goldLight, fontFamily: "Inter_600SemiBold" }]}>
+          <Feather name="zap" size={14} color={colors.goldDeep} />
+          <Text style={[styles.aiCardTag, { color: colors.goldDeep, fontFamily: "Inter_600SemiBold" }]}>
             AI ANALYSIS
           </Text>
         </View>
-        <Text style={[styles.aiCardText, { color: colors.white, fontFamily: "CormorantGaramond_600SemiBold" }]}>
+        <Text style={[styles.aiCardText, { color: colors.text, fontFamily: "CormorantGaramond_600SemiBold" }]}>
           Your hair needs moisture and color care. Last treatment was 45 days ago — optimal window for a touch-up.
         </Text>
       </LinearGradient>
@@ -152,8 +152,8 @@ function PreferencesTab() {
         </Text>
         <View style={styles.goalsRow}>
           {USER.favoriteServices.map((s) => (
-            <View key={s} style={[styles.serviceChip, { backgroundColor: colors.plum }]}>
-              <Text style={[styles.serviceChipText, { color: colors.white, fontFamily: "Inter_500Medium" }]}>
+            <View key={s} style={[styles.serviceChip, { backgroundColor: colors.primary }]}>
+              <Text style={[styles.serviceChipText, { color: colors.primaryForeground, fontFamily: "Inter_500Medium" }]}>
                 {s}
               </Text>
             </View>
@@ -258,7 +258,7 @@ export default function BeautyScreen() {
               key={tab.key}
               style={[
                 styles.subTab,
-                activeTab === tab.key && { backgroundColor: colors.plum },
+                activeTab === tab.key && { backgroundColor: colors.primary },
               ]}
               onPress={() => setActiveTab(tab.key)}
               activeOpacity={0.8}
@@ -267,7 +267,7 @@ export default function BeautyScreen() {
                 style={[
                   styles.subTabText,
                   {
-                    color: activeTab === tab.key ? colors.white : colors.mutedForeground,
+                    color: activeTab === tab.key ? colors.primaryForeground : colors.mutedForeground,
                     fontFamily: activeTab === tab.key ? "Inter_600SemiBold" : "Inter_400Regular",
                   },
                 ]}

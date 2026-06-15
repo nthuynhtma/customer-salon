@@ -32,10 +32,10 @@ const TIER_CONFIG: Record<
   }
 > = {
   Gold: {
-    avatarColors: ["#D4AF6B", "#B8964E", "#8B6914"],
-    badgeBg: "#B8964E",
-    badgeText: "#FFFFFF",
-    glowColor: "#B8964E",
+    avatarColors: ["#E6C9A8", "#D4A373", "#A9763F"],
+    badgeBg: "#D4A373",
+    badgeText: "#3E2723",
+    glowColor: "#D4A373",
   },
   Silver: {
     avatarColors: ["#CBD2D9", "#9AA5B4", "#627D98"],
@@ -44,10 +44,10 @@ const TIER_CONFIG: Record<
     glowColor: "#9AA5B4",
   },
   Platinum: {
-    avatarColors: ["#8B5070", "#5C2A43", "#3D1A2E"],
-    badgeBg: "#5C2A43",
-    badgeText: "#E8D5A3",
-    glowColor: "#8B5070",
+    avatarColors: ["#8D6E63", "#5D4037", "#3E2723"],
+    badgeBg: "#5D4037",
+    badgeText: "#FFE0B2",
+    glowColor: "#8D6E63",
   },
 };
 
@@ -125,7 +125,7 @@ export default function ProfileScreen() {
         contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
       >
         <LinearGradient
-          colors={["#3D1A2E", "#2A0F20", "#1A0812"]}
+          colors={["#5D4037", "#3E2723", "#241612"]}
           style={[styles.heroBg, { paddingTop: topPad + 16 }]}
         >
           <TouchableOpacity
@@ -208,8 +208,8 @@ export default function ProfileScreen() {
           <View style={styles.card}>
             <TouchableOpacity style={styles.settingRow} activeOpacity={0.7}>
               <View style={styles.settingLeft}>
-                <View style={[styles.settingIcon, { backgroundColor: "#EEF2FF" }]}>
-                  <Feather name="bell" size={16} color="#6366F1" />
+                <View style={[styles.settingIcon, { backgroundColor: "#FFE0B2" }]}>
+                  <Feather name="bell" size={16} color="#8D5A2B" />
                 </View>
                 <Text style={styles.settingLabel}>Notifications</Text>
               </View>
@@ -270,12 +270,12 @@ export default function ProfileScreen() {
             <Pressable>
               <View style={styles.modalIconWrap}>
                 <LinearGradient
-                  colors={["#5C2A43", "#3D1A2E"]}
+                  colors={["#5D4037", "#3E2723"]}
                   style={styles.modalIcon}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                 >
-                  <Feather name="log-out" size={22} color="#E8D5A3" />
+                  <Feather name="log-out" size={22} color="#FFE0B2" />
                 </LinearGradient>
               </View>
 

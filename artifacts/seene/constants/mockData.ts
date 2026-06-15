@@ -76,10 +76,10 @@ export const USER = {
 export const BEAUTY_SCORE = {
   overall: 84,
   breakdown: [
-    { label: "Hair Health", score: 88, color: "#B8964E" },
-    { label: "Hydration", score: 82, color: "#8B6914" },
-    { label: "Color Retention", score: 80, color: "#5C2A43" },
-    { label: "Maintenance", score: 86, color: "#D4AF6B" },
+    { label: "Hair Health", score: 88, color: "#D4A373" },
+    { label: "Hydration", score: 82, color: "#A9763F" },
+    { label: "Color Retention", score: 80, color: "#8D6E63" },
+    { label: "Maintenance", score: 86, color: "#E6C9A8" },
   ],
 };
 

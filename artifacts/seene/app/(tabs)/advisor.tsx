@@ -47,15 +47,15 @@ function MessageBubble({ message, colors }: { message: Message; colors: ReturnTy
         style={[
           styles.bubble,
           isUser
-            ? [styles.userBubble, { backgroundColor: colors.plum }]
-            : [styles.aiBubble, { backgroundColor: colors.card }],
+            ? [styles.userBubble, { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border }]
+            : [styles.aiBubble, { backgroundColor: colors.secondary }],
         ]}
       >
         <Text
           style={[
             styles.bubbleText,
             {
-              color: isUser ? colors.white : colors.text,
+              color: colors.text,
               fontFamily: "Inter_400Regular",
             },
           ]}
@@ -73,7 +73,7 @@ function TypingIndicator({ colors }: { colors: ReturnType<typeof useColors> }) {
       <View style={[styles.avatarDot, { backgroundColor: colors.gold }]}>
         <Feather name="zap" size={10} color={colors.white} />
       </View>
-      <View style={[styles.bubble, styles.aiBubble, { backgroundColor: colors.card }]}>
+      <View style={[styles.bubble, styles.aiBubble, { backgroundColor: colors.secondary }]}>
         <View style={styles.typingRow}>
           <View style={[styles.typingDot, { backgroundColor: colors.mutedForeground }]} />
           <View style={[styles.typingDot, { backgroundColor: colors.mutedForeground }]} />
@@ -137,7 +137,7 @@ export default function AdvisorScreen() {
             Beauty AI
           </Text>
           <View style={styles.onlineRow}>
-            <View style={[styles.onlineDot, { backgroundColor: "#4CAF50" }]} />
+            <View style={[styles.onlineDot, { backgroundColor: "#7CA982" }]} />
             <Text style={[styles.onlineText, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
               Personalised for Sarah
             </Text>
@@ -221,13 +221,13 @@ export default function AdvisorScreen() {
           <TouchableOpacity
             style={[
               styles.sendBtn,
-              { backgroundColor: inputText.trim() ? colors.plum : colors.border },
+              { backgroundColor: inputText.trim() ? colors.primary : colors.border },
             ]}
             onPress={() => sendMessage(inputText)}
             disabled={!inputText.trim() && !isTyping}
             activeOpacity={0.8}
           >
-            <Feather name="arrow-up" size={18} color={colors.white} />
+            <Feather name="arrow-up" size={18} color={colors.primaryForeground} />
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>

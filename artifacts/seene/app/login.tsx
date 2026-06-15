@@ -28,10 +28,10 @@ const TIER_CONFIG: Record<
   { badgeBg: string; badgeText: string; avatarColors: [string, string, string]; border: string }
 > = {
   Gold: {
-    badgeBg: "#B8964E",
-    badgeText: "#FFFFFF",
-    avatarColors: ["#D4AF6B", "#B8964E", "#8B6914"],
-    border: "#B8964E",
+    badgeBg: "#D4A373",
+    badgeText: "#3E2723",
+    avatarColors: ["#E6C9A8", "#D4A373", "#A9763F"],
+    border: "#D4A373",
   },
   Silver: {
     badgeBg: "#9AA5B4",
@@ -40,10 +40,10 @@ const TIER_CONFIG: Record<
     border: "#9AA5B4",
   },
   Platinum: {
-    badgeBg: "#5C2A43",
-    badgeText: "#E8D5A3",
-    avatarColors: ["#8B5070", "#5C2A43", "#3D1A2E"],
-    border: "#8B5070",
+    badgeBg: "#5D4037",
+    badgeText: "#FFE0B2",
+    avatarColors: ["#8D6E63", "#5D4037", "#3E2723"],
+    border: "#5D4037",
   },
 };
 
@@ -203,7 +203,7 @@ export default function LoginScreen() {
         showsVerticalScrollIndicator={false}
       >
         <LinearGradient
-          colors={["#3D1A2E", "#2A0F20", "#1A0812"]}
+          colors={["#5D4037", "#3E2723", "#241612"]}
           style={[styles.header, { paddingTop: insets.top + 40 }]}
         >
           <Animated.View
@@ -260,7 +260,7 @@ export default function LoginScreen() {
             activeOpacity={0.85}
           >
             <LinearGradient
-              colors={["#C9A55C", "#B8964E", "#8B6914"]}
+              colors={["#E6C9A8", "#D4A373", "#A9763F"]}
               style={styles.continueBtnGradient}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
@@ -268,7 +268,7 @@ export default function LoginScreen() {
               <Text style={styles.continueBtnText}>
                 Continue as {selectedAccount.firstName}
               </Text>
-              <Feather name="arrow-right" size={18} color="#fff" style={{ marginLeft: 8 }} />
+              <Feather name="arrow-right" size={18} color="#3E2723" style={{ marginLeft: 8 }} />
             </LinearGradient>
           </TouchableOpacity>
 
@@ -503,7 +503,7 @@ const styles = StyleSheet.create({
   continueBtnText: {
     fontFamily: "Inter_600SemiBold",
     fontSize: 16,
-    color: "#FFFFFF",
+    color: "#3E2723",
     letterSpacing: 0.3,
   },
 

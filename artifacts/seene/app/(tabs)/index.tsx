@@ -134,9 +134,9 @@ function MetricBar({ label, score, color }: { label: string; score: number; colo
 }
 
 const TIER_AVATAR_COLORS: Record<MembershipTier, [string, string, string]> = {
-  Gold: ["#D4AF6B", "#B8964E", "#8B6914"],
+  Gold: ["#E6C9A8", "#D4A373", "#A9763F"],
   Silver: ["#CBD2D9", "#9AA5B4", "#627D98"],
-  Platinum: ["#8B5070", "#5C2A43", "#3D1A2E"],
+  Platinum: ["#8D6E63", "#5D4037", "#3E2723"],
 };
 
 export default function HomeScreen() {
@@ -207,21 +207,21 @@ export default function HomeScreen() {
 
         {/* AI Insight */}
         <LinearGradient
-          colors={[colors.plum, colors.plumMid]}
+          colors={[colors.secondary, colors.goldLight]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.insightCard}
         >
           <View style={styles.insightHeader}>
-            <Feather name="zap" size={16} color={colors.goldLight} />
-            <Text style={[styles.insightTag, { color: colors.goldLight, fontFamily: "Inter_600SemiBold" }]}>
+            <Feather name="zap" size={16} color={colors.goldDeep} />
+            <Text style={[styles.insightTag, { color: colors.goldDeep, fontFamily: "Inter_600SemiBold" }]}>
               AI INSIGHT
             </Text>
           </View>
-          <Text style={[styles.insightMessage, { color: colors.white, fontFamily: "CormorantGaramond_600SemiBold" }]}>
+          <Text style={[styles.insightMessage, { color: colors.text, fontFamily: "CormorantGaramond_600SemiBold" }]}>
             {AI_INSIGHT.message}
           </Text>
-          <Text style={[styles.insightAction, { color: colors.goldPale, fontFamily: "Inter_400Regular" }]}>
+          <Text style={[styles.insightAction, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
             {AI_INSIGHT.action}
           </Text>
         </LinearGradient>
@@ -261,11 +261,11 @@ export default function HomeScreen() {
             </View>
           </View>
           <TouchableOpacity
-            style={[styles.bookBtn, { backgroundColor: colors.plum }]}
+            style={[styles.bookBtn, { backgroundColor: colors.primary }]}
             onPress={handleBookNow}
             activeOpacity={0.85}
           >
-            <Text style={[styles.bookBtnText, { color: colors.white, fontFamily: "Inter_600SemiBold" }]}>
+            <Text style={[styles.bookBtnText, { color: colors.primaryForeground, fontFamily: "Inter_600SemiBold" }]}>
               Book Now
             </Text>
           </TouchableOpacity>
@@ -283,11 +283,11 @@ export default function HomeScreen() {
                 No upcoming appointments
               </Text>
               <TouchableOpacity
-                style={[styles.scheduleBtn, { borderColor: colors.plum }]}
+                style={[styles.scheduleBtn, { borderColor: colors.primary }]}
                 onPress={handleSchedule}
                 activeOpacity={0.75}
               >
-                <Text style={[styles.scheduleBtnText, { color: colors.plum, fontFamily: "Inter_600SemiBold" }]}>
+                <Text style={[styles.scheduleBtnText, { color: colors.goldDeep, fontFamily: "Inter_600SemiBold" }]}>
                   Schedule Appointment
                 </Text>
               </TouchableOpacity>

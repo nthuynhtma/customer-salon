@@ -87,7 +87,7 @@ function SEENETabBar({
         const { options } = descriptors[route.key];
         const label: string = options.title ?? route.name;
         const isFocused: boolean = state.index === index;
-        const color = isFocused ? colors.plum : colors.mutedForeground;
+        const color = isFocused ? colors.primary : colors.mutedForeground;
 
         const onPress = () => {
           const event = navigation.emit({

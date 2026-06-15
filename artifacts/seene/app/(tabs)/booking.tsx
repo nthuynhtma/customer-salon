@@ -94,9 +94,9 @@ export default function BookingScreen() {
               styles.slotBtn,
               {
                 backgroundColor:
-                  selectedSlot === slot.time ? colors.plum : colors.background,
+                  selectedSlot === slot.time ? colors.primary : colors.background,
                 borderColor:
-                  selectedSlot === slot.time ? colors.plum : colors.border,
+                  selectedSlot === slot.time ? colors.primary : colors.border,
               },
             ]}
             onPress={() => handleSlotSelect(slot)}
@@ -108,7 +108,7 @@ export default function BookingScreen() {
                 styles.slotText,
                 {
                   color:
-                    selectedSlot === slot.time ? colors.white : colors.text,
+                    selectedSlot === slot.time ? colors.primaryForeground : colors.text,
                   fontFamily:
                     selectedSlot === slot.time ? "Inter_600SemiBold" : "Inter_500Medium",
                 },
@@ -124,15 +124,15 @@ export default function BookingScreen() {
 
   const ConfirmationCard = () => (
     <LinearGradient
-      colors={[colors.plum, colors.plumMid]}
+      colors={[colors.primary, colors.secondary]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={styles.confirmCard}
     >
-      <View style={[styles.confirmCheck, { backgroundColor: colors.gold }]}>
+      <View style={[styles.confirmCheck, { backgroundColor: colors.text }]}>
         <Feather name="check" size={18} color={colors.white} />
       </View>
-      <Text style={[styles.confirmTitle, { color: colors.white, fontFamily: "CormorantGaramond_700Bold" }]}>
+      <Text style={[styles.confirmTitle, { color: colors.text, fontFamily: "CormorantGaramond_700Bold" }]}>
         Appointment Confirmed
       </Text>
       <View style={styles.confirmDetails}>
@@ -144,8 +144,8 @@ export default function BookingScreen() {
           { icon: "clock", label: "90 minutes" },
         ].map((item) => (
           <View key={item.label} style={styles.confirmRow}>
-            <Feather name={item.icon as "scissors"} size={14} color={colors.goldLight} />
-            <Text style={[styles.confirmRowText, { color: colors.white, fontFamily: "Inter_500Medium" }]}>
+            <Feather name={item.icon as "scissors"} size={14} color={colors.goldDeep} />
+            <Text style={[styles.confirmRowText, { color: colors.text, fontFamily: "Inter_500Medium" }]}>
               {item.label}
             </Text>
           </View>
@@ -200,15 +200,15 @@ export default function BookingScreen() {
                   style={[
                     styles.bubble,
                     isUser
-                      ? [{ backgroundColor: colors.plum }, styles.userBubble]
-                      : [{ backgroundColor: colors.card }, styles.aiBubble],
+                      ? [{ backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border }, styles.userBubble]
+                      : [{ backgroundColor: colors.secondary }, styles.aiBubble],
                   ]}
                 >
                   <Text
                     style={[
                       styles.bubbleText,
                       {
-                        color: isUser ? colors.white : colors.text,
+                        color: colors.text,
                         fontFamily: "Inter_400Regular",
                       },
                     ]}
@@ -243,12 +243,12 @@ export default function BookingScreen() {
         >
           {bookingState === "init" && (
             <TouchableOpacity
-              style={[styles.requestBtn, { backgroundColor: colors.plum }]}
+              style={[styles.requestBtn, { backgroundColor: colors.primary }]}
               onPress={handleBookingRequest}
               activeOpacity={0.85}
             >
-              <Feather name="calendar" size={16} color={colors.goldLight} />
-              <Text style={[styles.requestBtnText, { color: colors.white, fontFamily: "Inter_600SemiBold" }]}>
+              <Feather name="calendar" size={16} color={colors.primaryForeground} />
+              <Text style={[styles.requestBtnText, { color: colors.primaryForeground, fontFamily: "Inter_600SemiBold" }]}>
                 Book me next Friday afternoon
               </Text>
             </TouchableOpacity>

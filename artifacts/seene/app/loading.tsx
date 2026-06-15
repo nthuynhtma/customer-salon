@@ -76,7 +76,7 @@ export default function LoadingScreen() {
 
   return (
     <LinearGradient
-      colors={["#3D1A2E", "#2A0F20", "#180A12"]}
+      colors={["#5D4037", "#3E2723", "#241612"]}
       style={styles.container}
     >
       <View style={styles.content}>

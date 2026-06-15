@@ -125,7 +125,7 @@ export default function RewardsScreen() {
     outputRange: ["0%", `${progressPercent}%`],
   });
 
-  const chartColors = [colors.gold, "#5C2A43", "#D4AF6B"];
+  const chartColors = [colors.gold, "#8D6E63", "#A9763F"];
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -145,7 +145,7 @@ export default function RewardsScreen() {
 
         {/* Gold Membership Card */}
         <LinearGradient
-          colors={["#C9954A", "#E8C97A", "#B8964E", "#7A5520"]}
+          colors={["#D4A373", "#FFE0B2"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.memberCard}
@@ -201,7 +201,7 @@ export default function RewardsScreen() {
               ]}
             >
               <LinearGradient
-                colors={["#C9954A", "#E8C97A", "#B8964E"]}
+                colors={["#D4A373", "#FFE0B2"]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={StyleSheet.absoluteFill}
@@ -268,8 +268,8 @@ export default function RewardsScreen() {
                     {item.points.toLocaleString()} pts
                   </Text>
                   {canRedeem && (
-                    <View style={[styles.redeemBtn, { backgroundColor: colors.plum }]}>
-                      <Text style={[styles.redeemText, { color: colors.white, fontFamily: "Inter_600SemiBold" }]}>
+                    <View style={[styles.redeemBtn, { backgroundColor: colors.primary }]}>
+                      <Text style={[styles.redeemText, { color: colors.primaryForeground, fontFamily: "Inter_600SemiBold" }]}>
                         Redeem
                       </Text>
                     </View>
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     borderRadius: 22,
     padding: 22,
-    shadowColor: "#8B6914",
+    shadowColor: "#D4A373",
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.3,
     shadowRadius: 16,
