@@ -145,7 +145,16 @@ export const UPCOMING_APPOINTMENTS: {
   time: string;
   stylist: string;
   branch: string;
-}[] = [];
+}[] = [
+  {
+    id: "apt1",
+    service: "Color Refresh",
+    date: "June 20",
+    time: "3:00 PM",
+    stylist: "Anna",
+    branch: "Dubai Marina",
+  },
+];
 
 export const REWARDS_CATALOG = [
   { id: "1", title: "Free Hair Treatment", points: 5000, icon: "droplet" as const, available: true },
