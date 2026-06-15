@@ -1,0 +1,208 @@
+Plan này đã khá tốt rồi. Nếu đây là MVP demo trong Replit thì mình sẽ approve để implement, nhưng có vài chỉnh sửa nhỏ để tăng cảm giác AI Native.
+
+Đánh giá tổng thể
+State 1 — recommendation
+
+⭐⭐⭐⭐⭐
+
+Đây là phần mạnh nhất.
+
+Người dùng mở Book và thấy:
+
+AI Recommendation
+↓
+Expected Outcome
+↓
+Book
+
+thay vì:
+
+Book
+↓
+AI
+
+Đúng hướng.
+
+State 2 — chat_shown
+
+⭐⭐⭐⭐⭐
+
+Beauty Twin Insights xuất hiện trước chat là quyết định đúng.
+
+Thứ investor sẽ nhìn thấy:
+
+Visits every 6 weeks
+
+Prefers Anna
+
+Friday afternoons
+
+Color treatment due now
+
+=> AI biết khách hàng.
+
+State 3 — outcome_preview
+
+⭐⭐⭐⭐⭐
+
+Expected Outcome + Upsell là nơi thể hiện:
+
+Customer Intelligence
+↓
+Revenue Growth
+
+rất phù hợp với pitch deck.
+
+State 4 — confirmed
+
+⭐⭐⭐⭐☆
+
+Ổn nhưng chưa thật sự "wow".
+
+Mình sẽ chỉnh 4 điểm nhỏ
+1. Đổi "92% Match"
+
+Hiện tại:
+
+Root Touch-Up
+
+92% Match
+
+Đề xuất:
+
+AI Confidence
+
+92%
+
+hoặc
+
+Recommended with
+
+92% Confidence
+
+Nghe AI hơn rất nhiều.
+
+2. Thêm Beauty Twin mini summary ngay State 1
+
+Ngay dưới Recommendation:
+
+Based on your Beauty Twin
+
+✓ Visits every 6 weeks
+
+✓ Prefers Anna
+
+✓ Color treatment due now
+
+Chỉ 3 dòng thôi.
+
+Người xem hiểu ngay recommendation đến từ đâu.
+
+3. Upsell Card nên thêm Revenue wording
+
+Hiện tại:
+
+Repair Treatment
+
+AED 180
+
++12 Hair Health
+
+Nên thêm:
+
+AI Revenue Opportunity
+
++ AED 180
+
+Đây là ngôn ngữ mà Christophe rất dễ chú ý.
+
+4. Thêm "Next Beauty Milestone" sau Confirm
+
+Ngay dưới:
+
+Beauty Journey Updated
+
+thêm card nhỏ:
+
+Next Beauty Milestone
+
+Recommended revisit
+
+In 6 weeks
+
+Expected date
+
+August 2
+
+Lúc đó flow sẽ thành:
+
+Prediction
+↓
+Recommendation
+↓
+Booking
+↓
+Outcome
+↓
+Future Prediction
+
+Đó mới là "Beauty Journey".
+
+Một điểm UX mình rất thích thêm
+
+Trong State 1:
+
+Why am I seeing this?
+
+khi expand không chỉ hiện dữ liệu.
+
+Nên hiện:
+
+Last color treatment:
+45 days ago
+
+Color Retention:
+65
+
+Typical revisit cycle:
+6 weeks
+
+AI Confidence:
+92%
+
+Dòng cuối cực kỳ đáng giá cho demo.
+
+Version mình sẽ ship
+State 1
+AI Recommendation
++ AI Confidence
++ Expected Outcome
++ Why?
++ Mini Beauty Twin
+
+↓
+
+State 2
+Beauty Twin Insights
++ Personalized Chat
++ Best Match Slot
+
+↓
+
+State 3
+Expected Outcome
++ Upsell
++ Revenue Opportunity
+
+↓
+
+State 4
+Beauty Journey Updated
++ Outcome
++ Next Beauty Milestone
+
+Nếu làm đúng như vậy thì riêng tab Book đã đủ để kể câu chuyện:
+
+AI hiểu khách hàng → AI dự đoán nhu cầu → AI giải thích lý do → AI dự báo kết quả → AI tạo cơ hội doanh thu → AI quản lý hành trình làm đẹp.
+
+Đó chính xác là thông điệp SEENE đang muốn bán.
