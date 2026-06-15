@@ -149,10 +149,12 @@ export default function HomeScreen() {
 
   const handleBookNow = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    router.navigate("/(tabs)/booking");
   };
 
   const handleSchedule = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    router.navigate("/(tabs)/booking");
   };
 
   const handleProfilePress = () => {

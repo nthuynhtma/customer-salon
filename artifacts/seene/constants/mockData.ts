@@ -172,9 +172,9 @@ export const AI_RESPONSES: Record<string, string> = {
 };
 
 export const BOOKING_SLOTS = [
-  { id: "1", time: "2:00 PM", available: true },
-  { id: "2", time: "3:00 PM", available: true },
-  { id: "3", time: "4:00 PM", available: true },
+  { id: "1", time: "2:00 PM", available: true, isRecommended: false },
+  { id: "2", time: "3:30 PM", available: true, isRecommended: true },
+  { id: "3", time: "5:00 PM", available: true, isRecommended: false },
 ];
 
 export type Message = {
@@ -198,3 +198,39 @@ export const INITIAL_BOOKING_MESSAGES: Message[] = [
     text: "Hi Sarah! I'm your personal booking assistant. I already know your preferences — Anna, Dubai Marina, Friday afternoons. What would you like to book?",
   },
 ];
+
+export const BOOKING_RECOMMENDATION = {
+  service: "Root Touch-Up",
+  confidence: 92,
+  reason: "Your color retention has dropped to 65. A Root Touch-Up is recommended within 7 days.",
+  expectedOutcome: {
+    beautyScoreBefore: 84,
+    beautyScoreAfter: 89,
+    colorRetentionBefore: 65,
+    colorRetentionAfter: 82,
+  },
+  why: [
+    { label: "Last color treatment", value: "45 days ago" },
+    { label: "Color Retention score", value: "65 / 100" },
+    { label: "Usual revisit cycle", value: "Every 6 weeks" },
+  ],
+};
+
+export const BOOKING_BEAUTY_TWIN_INSIGHTS = [
+  "Visits every 6 weeks",
+  "Prefers Anna",
+  "Usually books Friday afternoons",
+  "Color treatment due now",
+];
+
+export const BOOKING_OUTCOME = {
+  beautyScoreDelta: 5,
+  colorRetentionDelta: 17,
+};
+
+export const BOOKING_UPSELL = {
+  service: "Repair Treatment",
+  price: "AED 180",
+  metricLabel: "Hair Health",
+  metricDelta: 12,
+};
