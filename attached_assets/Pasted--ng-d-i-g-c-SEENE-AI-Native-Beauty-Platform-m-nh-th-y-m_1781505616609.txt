@@ -1,0 +1,259 @@
+Đứng dưới góc độ SEENE AI Native Beauty Platform, mình thấy màn hình này đang giống:
+
+"Chat UI để đặt lịch"
+
+hơn là
+
+"AI Booking Assistant hiểu khách hàng và chủ động đề xuất lịch hẹn."
+
+Đây là điểm rất quan trọng khi demo với Christophe và Rebecca.
+
+Điểm tốt hiện tại
+1. Chat-first Booking
+
+Đúng hướng AI Native.
+
+Khách không phải:
+
+Chọn dịch vụ
+→ Chọn stylist
+→ Chọn chi nhánh
+→ Chọn giờ
+
+mà:
+
+Nói chuyện với AI
+→ AI xử lý
+
+Tốt.
+
+2. Booking nằm trong luồng AI
+
+Phù hợp với concept:
+
+AI Recommendation
+↓
+Booking
+
+thay vì booking độc lập.
+
+3. Confirmation Card
+
+Rất hợp demo.
+
+Nhìn phát hiểu ngay:
+
+Service
+Time
+Stylist
+Location
+Duration
+Điểm chưa đúng với Vision SEENE
+1. Thiếu AI Recommendation Context
+
+Hiện tại:
+
+Book me next Friday afternoon
+
+ngẫu nhiên.
+
+Trong SEENE phải là:
+
+AI Insight
+
+Your color retention has dropped to 65.
+
+Recommended:
+Root Touch-Up
+
+sau đó:
+
+Book Recommended Service
+
+Khác biệt rất lớn.
+
+2. Không có cảm giác AI hiểu Sarah
+
+Hiện tại AI nói:
+
+I found 3 available slots.
+
+AI quá chung chung.
+
+Nên là:
+
+Sarah,
+
+Because you usually visit every 6 weeks
+and your last color treatment was 45 days ago,
+
+I recommend scheduling a Root Touch-Up.
+
+Your preferred stylist Anna is available:
+
+rồi mới hiện slot.
+
+Lúc đó mới thấy Beauty Twin hoạt động.
+
+3. Thiếu thông tin Beauty Twin
+
+Booking là nơi AI phải thể hiện trí thông minh.
+
+Ví dụ:
+
+Based on your profile:
+
+✓ Preferred Stylist: Anna
+✓ Preferred Branch: Dubai Marina
+✓ Usually books Friday afternoons
+
+rồi:
+
+Recommended slot:
+Friday 3:30 PM
+
+Khách sẽ hiểu:
+
+AI knows me
+4. Không có Upsell AI
+
+Đây là cơ hội tăng doanh thu.
+
+Sau khi chọn slot:
+
+Customers with similar hair profiles
+often add:
+
+Repair Treatment
+AED 180
+
+Estimated improvement:
++12 Hair Health
+
+nút:
+
+Add To Appointment
+5. Upcoming Appointments đang bị "tách rời"
+
+Hiện tại:
+
+Chat
+↓
+Bottom Bar
+↓
+Appointments
+
+không liên quan.
+
+Nên chuyển thành:
+
+Upcoming Appointment Card
+
+ngay đầu màn hình.
+
+Ví dụ:
+
+Upcoming Appointment
+
+Friday · 3:30 PM
+Anna
+Dubai Marina
+
+Reschedule
+Cancel
+
+Nếu chưa có lịch:
+
+No upcoming appointments
+MVP Demo Version mình đề xuất
+Trạng thái 1
+AI Recommendation Card
+AI Insight
+
+Your hair color is fading.
+
+Color Retention: 65
+
+Recommended:
+Root Touch-Up
+
+CTA:
+
+Book Recommended Service
+Trạng thái 2
+
+AI Chat:
+
+Sarah,
+
+I found availability with your preferred stylist Anna.
+
+Card:
+
+Recommended
+
+Friday 3:30 PM
+
+Dubai Marina
+
+Best Match
+
+rồi các slot khác phía dưới.
+
+Trạng thái 3
+
+Sau khi chọn.
+
+AI:
+
+Great choice.
+
+This appointment is expected to improve:
+
+Color Retention
+65 → 82
+
+Beauty Score
+84 → 89
+
+Đây là điểm cực kỳ mạnh.
+
+Trạng thái 4
+
+Confirmation Card
+
+Root Touch-Up
+
+Friday 3:30 PM
+
+Anna
+
+Dubai Marina
+
+bên dưới thêm:
+
+Expected Outcome
+
+Beauty Score +5
+Color Retention +17
+Nếu chỉ có 1 ngày để demo
+
+Mình sẽ bỏ hoàn toàn:
+
+Book me next Friday afternoon
+
+và thay bằng:
+
+AI Recommended Booking
+
+vì đây chính là thứ phân biệt:
+
+Fresha / Zenoti / CRM Salon
+
+với
+
+SEENE AI Native Beauty Platform.
+
+Booking không phải là mục tiêu.
+
+Booking là kết quả của AI Recommendation và Beauty Twin. Điều đó nên xuất hiện ngay từ màn hình đầu tiên của tab Book.

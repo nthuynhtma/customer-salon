@@ -1,0 +1,238 @@
+Plan này đã đi đúng hướng hơn rất nhiều so với version hiện tại. Nếu mục tiêu là demo cho Christophe/Rebecca trong 5-10 phút, mình chấm khoảng 8.5/10.
+
+Tuy nhiên vẫn còn vài điểm có thể nâng lên để tạo cảm giác "AI Native" mạnh hơn.
+
+Điểm mạnh
+1. Đúng triết lý của SEENE
+
+Đây là phần quan trọng nhất:
+
+AI Recommendation
+↓
+Booking
+
+thay vì:
+
+Booking
+↓
+AI Chat
+
+Điều này hoàn toàn khớp với vision.
+
+2. Beauty Twin xuất hiện trong luồng
+
+Đoạn này rất tốt:
+
+Preferred Stylist
+Preferred Branch
+Usually books Friday afternoons
+
+Vì lần đầu người xem thấy:
+
+AI remembers me
+
+chứ không phải chatbot thông thường.
+
+3. Expected Outcome
+
+Đây là phần cực kỳ mạnh.
+
+Color Retention
+65 → 82
+
+Beauty Score
+84 → 89
+
+Tự nhiên câu chuyện chuyển từ:
+
+Book appointment
+
+sang:
+
+Improve beauty outcome
+
+Đúng với định vị sản phẩm.
+
+4. Upsell
+
+Rất tốt cho investor demo.
+
+Nhìn thấy ngay:
+
+AI
+→ Revenue Growth
+
+chứ không chỉ là AI chat.
+
+Điểm mình sẽ chỉnh
+Vấn đề 1
+
+Beauty Twin Card đang hơi "CRM"
+
+Hiện tại:
+
+Preferred Stylist
+Preferred Branch
+Usually books Friday afternoons
+
+hơi giống profile.
+
+Mình sẽ đổi thành:
+
+Beauty Twin Insights
+
+✓ Visits every 6 weeks
+
+✓ Prefers Anna
+
+✓ Usually books Friday afternoons
+
+✓ Color treatment due now
+
+Nghe AI hơn.
+
+Vấn đề 2
+
+Thiếu AI Confidence
+
+Investor rất thích confidence score.
+
+Ví dụ:
+
+Recommended Service
+
+Root Touch-Up
+
+AI Confidence
+92%
+
+Hoặc:
+
+Why this recommendation?
+
+92% match with your beauty profile
+
+Cảm giác AI thật hơn rất nhiều.
+
+Vấn đề 3
+
+Expected Outcome nên xuất hiện sớm hơn
+
+Hiện tại:
+
+Recommendation
+↓
+Select Slot
+↓
+Outcome
+
+Mình sẽ làm:
+
+Recommendation
+↓
+Expected Outcome
+↓
+Book
+
+Ví dụ ngay trên card đầu tiên:
+
+Root Touch-Up
+
+Expected Result
+
+Beauty Score
+84 → 89
+
+Color Retention
+65 → 82
+
+Người dùng thấy lợi ích trước khi đặt lịch.
+
+Vấn đề 4
+
+Thiếu "Why?"
+
+SEENE có AI Advisor.
+
+Nên card recommendation nên có:
+
+Why am I seeing this?
+
+nhỏ phía dưới.
+
+Nhấn vào:
+
+Last color treatment:
+45 days ago
+
+Color Retention:
+65
+
+Your usual revisit cycle:
+6 weeks
+
+Demo rất thuyết phục.
+
+Vấn đề 5
+
+Confirmation Card chưa đủ "wow"
+
+Hiện tại:
+
+Appointment Confirmed
+
+Mình sẽ đổi thành:
+
+Beauty Journey Updated
+
+và:
+
+Next Appointment
+
+Friday 3:30 PM
+
+Expected Outcome
+
+Beauty Score +5
+
+Color Retention +17
+
+Nghe đúng tinh thần SEENE hơn.
+
+Thứ mình sẽ thêm nếu chỉ mất 30 phút
+
+Ngay đầu màn hình Book:
+
+AI Recommendation
+
+Card:
+
+Root Touch-Up
+
+Recommended for you
+
+92% Match
+
+Because your color retention
+has dropped to 65.
+
+Phần "92% Match" nhìn rất AI-native.
+
+Đánh giá cuối
+Hiện tại
+8.5/10
+Sau khi thêm
+AI Confidence
+Why this recommendation
+Beauty Twin Insights thay vì profile
+Expected Outcome xuất hiện sớm hơn
+
+thì lên khoảng:
+
+9.5/10
+
+và khi demo, người xem sẽ hiểu rất nhanh:
+
+SEENE không giúp khách đặt lịch.
+
+SEENE dự đoán khách cần gì, giải thích lý do, dự báo kết quả, rồi mới đề xuất lịch hẹn. Đây mới là AI Native Beauty Platform.
