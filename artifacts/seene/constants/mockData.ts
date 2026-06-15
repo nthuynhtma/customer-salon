@@ -213,6 +213,7 @@ export const BOOKING_RECOMMENDATION = {
     { label: "Last color treatment", value: "45 days ago" },
     { label: "Color Retention score", value: "65 / 100" },
     { label: "Usual revisit cycle", value: "Every 6 weeks" },
+    { label: "AI Confidence", value: "92%" },
   ],
 };
 
@@ -233,4 +234,12 @@ export const BOOKING_UPSELL = {
   price: "AED 180",
   metricLabel: "Hair Health",
   metricDelta: 12,
+  revenueDelta: "AED 180",
+};
+
+export const BOOKING_NEXT_MILESTONE = {
+  label: "Recommended revisit",
+  value: "In 6 weeks",
+  dateLabel: "Expected date",
+  dateValue: "August 2",
 };

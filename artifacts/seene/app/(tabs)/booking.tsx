@@ -20,6 +20,7 @@ import {
   BOOKING_BEAUTY_TWIN_INSIGHTS,
   BOOKING_OUTCOME,
   BOOKING_UPSELL,
+  BOOKING_NEXT_MILESTONE,
   BOOKING_SLOTS,
   UPCOMING_APPOINTMENTS,
   Message,
@@ -120,8 +121,11 @@ export default function BookingScreen() {
           {BOOKING_RECOMMENDATION.service}
         </Text>
         <View style={[styles.confidenceBadge, { backgroundColor: colors.gold }]}>
-          <Text style={[styles.confidenceText, { color: colors.primaryForeground, fontFamily: "Inter_700Bold" }]}>
-            {BOOKING_RECOMMENDATION.confidence}% Match
+          <Text style={[styles.confidenceBadgeLabel, { color: colors.primaryForeground, fontFamily: "Inter_500Medium" }]}>
+            AI Confidence
+          </Text>
+          <Text style={[styles.confidenceBadgeValue, { color: colors.primaryForeground, fontFamily: "Inter_700Bold" }]}>
+            {BOOKING_RECOMMENDATION.confidence}%
           </Text>
         </View>
       </View>
@@ -129,6 +133,24 @@ export default function BookingScreen() {
       <Text style={[styles.recReason, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
         {BOOKING_RECOMMENDATION.reason}
       </Text>
+
+      <View style={[styles.beautyTwinMini, { backgroundColor: colors.goldPale }]}>
+        <Text style={[styles.beautyTwinMiniLabel, { color: colors.goldDeep, fontFamily: "Inter_600SemiBold" }]}>
+          Based on your Beauty Twin
+        </Text>
+        {[
+          "Visits every 6 weeks",
+          "Prefers Anna",
+          "Color treatment due now",
+        ].map((item) => (
+          <View key={item} style={styles.beautyTwinMiniRow}>
+            <Feather name="check-circle" size={12} color={colors.goldDeep} />
+            <Text style={[styles.beautyTwinMiniText, { color: colors.goldDeep, fontFamily: "Inter_400Regular" }]}>
+              {item}
+            </Text>
+          </View>
+        ))}
+      </View>
 
       <View style={[styles.outcomePreviewBox, { backgroundColor: colors.secondary }]}>
         <Text style={[styles.outcomePreviewLabel, { color: colors.text, fontFamily: "Inter_600SemiBold" }]}>
@@ -337,18 +359,26 @@ export default function BookingScreen() {
 
   const UpsellCard = () => (
     <View style={[styles.upsellCard, { backgroundColor: colors.secondary }]}>
+      <View style={styles.upsellRevenueTag}>
+        <Feather name="trending-up" size={10} color={colors.goldDeep} />
+        <Text style={[styles.upsellRevenueTagText, { color: colors.goldDeep, fontFamily: "Inter_700Bold" }]}>
+          AI REVENUE OPPORTUNITY
+        </Text>
+      </View>
       <Text style={[styles.upsellHeader, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
         Customers with similar hair profiles often add:
       </Text>
       <View style={styles.upsellBody}>
         <View style={styles.upsellInfo}>
-          <Text style={[styles.upsellService, { color: colors.text, fontFamily: "Inter_600SemiBold" }]}>
-            {BOOKING_UPSELL.service}
-          </Text>
-          <View style={styles.upsellMeta}>
-            <Text style={[styles.upsellPrice, { color: colors.goldDeep, fontFamily: "Inter_500Medium" }]}>
-              {BOOKING_UPSELL.price}
+          <View style={styles.upsellServiceRow}>
+            <Text style={[styles.upsellService, { color: colors.text, fontFamily: "Inter_600SemiBold" }]}>
+              {BOOKING_UPSELL.service}
             </Text>
+            <Text style={[styles.upsellRevenueDelta, { color: colors.goldDeep, fontFamily: "Inter_700Bold" }]}>
+              + {BOOKING_UPSELL.revenueDelta}
+            </Text>
+          </View>
+          <View style={styles.upsellMeta}>
             <View style={[styles.upsellImpact, { backgroundColor: colors.goldPale }]}>
               <Text style={[styles.upsellImpactText, { color: colors.goldDeep, fontFamily: "Inter_600SemiBold" }]}>
                 +{BOOKING_UPSELL.metricDelta} {BOOKING_UPSELL.metricLabel}
@@ -365,6 +395,33 @@ export default function BookingScreen() {
             Add
           </Text>
         </TouchableOpacity>
+      </View>
+    </View>
+  );
+
+  const NextMilestoneCard = () => (
+    <View style={[styles.milestoneCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      <View style={styles.milestoneHeader}>
+        <Feather name="flag" size={13} color={colors.gold} />
+        <Text style={[styles.milestoneTitle, { color: colors.text, fontFamily: "Inter_600SemiBold" }]}>
+          Next Beauty Milestone
+        </Text>
+      </View>
+      <View style={styles.milestoneRow}>
+        <Text style={[styles.milestoneLabel, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
+          {BOOKING_NEXT_MILESTONE.label}
+        </Text>
+        <Text style={[styles.milestoneValue, { color: colors.text, fontFamily: "Inter_600SemiBold" }]}>
+          {BOOKING_NEXT_MILESTONE.value}
+        </Text>
+      </View>
+      <View style={styles.milestoneRow}>
+        <Text style={[styles.milestoneLabel, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
+          {BOOKING_NEXT_MILESTONE.dateLabel}
+        </Text>
+        <Text style={[styles.milestoneValue, { color: colors.gold, fontFamily: "Inter_700Bold" }]}>
+          {BOOKING_NEXT_MILESTONE.dateValue}
+        </Text>
       </View>
     </View>
   );
@@ -500,7 +557,12 @@ export default function BookingScreen() {
               </>
             )}
 
-            {bookingState === "confirmed" && <BeautyJourneyCard />}
+            {bookingState === "confirmed" && (
+              <>
+                <BeautyJourneyCard />
+                <NextMilestoneCard />
+              </>
+            )}
           </ScrollView>
 
           <View style={[styles.bottomBar, {
@@ -590,11 +652,24 @@ const styles = StyleSheet.create({
   recService: { fontSize: 28, letterSpacing: 0.3, lineHeight: 32 },
   confidenceBadge: {
     paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 20,
+    paddingVertical: 6,
+    borderRadius: 12,
+    alignItems: "center",
   },
-  confidenceText: { fontSize: 12 },
-  recReason: { fontSize: 13, lineHeight: 20, marginBottom: 16 },
+  confidenceBadgeLabel: { fontSize: 9, letterSpacing: 0.8, lineHeight: 13 },
+  confidenceBadgeValue: { fontSize: 16, lineHeight: 19 },
+  recReason: { fontSize: 13, lineHeight: 20, marginBottom: 12 },
+
+  beautyTwinMini: {
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginBottom: 14,
+    gap: 7,
+  },
+  beautyTwinMiniLabel: { fontSize: 11, letterSpacing: 0.5, marginBottom: 2 },
+  beautyTwinMiniRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  beautyTwinMiniText: { fontSize: 12, lineHeight: 17 },
 
   outcomePreviewBox: {
     borderRadius: 14,
@@ -746,7 +821,14 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 4,
   },
-  upsellHeader: { fontSize: 12, marginBottom: 12, lineHeight: 18 },
+  upsellRevenueTag: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    marginBottom: 8,
+  },
+  upsellRevenueTagText: { fontSize: 10, letterSpacing: 1.2 },
+  upsellHeader: { fontSize: 12, marginBottom: 10, lineHeight: 18 },
   upsellBody: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -754,7 +836,14 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   upsellInfo: { flex: 1, gap: 6 },
+  upsellServiceRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
   upsellService: { fontSize: 15 },
+  upsellRevenueDelta: { fontSize: 18 },
   upsellMeta: { flexDirection: "row", alignItems: "center", gap: 10 },
   upsellPrice: { fontSize: 14 },
   upsellImpact: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
@@ -812,4 +901,27 @@ const styles = StyleSheet.create({
     borderRadius: 20, paddingHorizontal: 16, paddingVertical: 10,
   },
   confirmedText: { fontSize: 14 },
+
+  milestoneCard: {
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 16,
+    marginTop: 8,
+    marginBottom: 4,
+    gap: 10,
+  },
+  milestoneHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    marginBottom: 2,
+  },
+  milestoneTitle: { fontSize: 13, letterSpacing: 0.5 },
+  milestoneRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  milestoneLabel: { fontSize: 13 },
+  milestoneValue: { fontSize: 13 },
 });
