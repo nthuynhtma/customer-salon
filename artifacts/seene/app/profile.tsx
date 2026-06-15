@@ -538,7 +538,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontFamily: "CormorantGaramond_700Bold",
     fontSize: 24,
-    color: C.plum,
+    color: C.brownDark,
     textAlign: "center",
     marginBottom: 10,
     letterSpacing: 0.4,
@@ -552,12 +552,12 @@ const styles = StyleSheet.create({
     marginBottom: 28,
   },
   modalSignOut: {
-    backgroundColor: C.plum,
+    backgroundColor: C.brownDark,
     borderRadius: 13,
     paddingVertical: 15,
     alignItems: "center",
     marginBottom: 10,
-    shadowColor: C.plum,
+    shadowColor: C.brownDark,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 10,

@@ -562,13 +562,13 @@ const styles = StyleSheet.create({
   },
 
   signInBtn: {
-    backgroundColor: C.plum,
+    backgroundColor: C.brownDark,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 32,
-    shadowColor: C.plum,
+    shadowColor: C.brownDark,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 10,

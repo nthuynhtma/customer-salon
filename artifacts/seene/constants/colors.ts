@@ -12,9 +12,9 @@ const colors = {
     primary: "#D4A373",
     primaryForeground: "#3E2723",
 
-    plum: "#3E2723",
-    plumMid: "#5D4037",
-    plumLight: "#8D6E63",
+    brownDark: "#3E2723",
+    brownMid: "#5D4037",
+    taupe: "#8D6E63",
 
     gold: "#D4A373",
     goldLight: "#E6C9A8",
