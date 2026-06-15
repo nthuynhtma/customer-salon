@@ -1,0 +1,216 @@
+# Update Color System For Both SEENE Apps
+
+Replace the existing Purple + Gold design system with a new luxury palette inspired by sunset gold, warm earth tones, premium beauty salons, and high-end hospitality.
+
+## New Core Palette
+
+Dark Brown
+#3E2723
+
+Luxury Gold
+#D4A373
+
+Warm Taupe
+#8D6E63
+
+Soft Cream
+#FFE0B2
+
+Ivory
+#FFF3E0
+
+Design inspiration:
+
+* Luxury beauty salons
+* Premium hospitality
+* Warm sunset lighting
+* High-end customer care
+* Elegant, timeless, sophisticated
+
+Avoid:
+
+* Purple luxury themes
+* Corporate SaaS appearance
+* Banking interfaces
+* Medical aesthetics
+* Cold technology styling
+
+The product should feel warm, human, intelligent, and premium.
+
+---
+
+# CUSTOMER APP THEME
+
+Customer App should feel:
+
+* Personal
+* Beautiful
+* Elegant
+* Emotional
+* Beauty-focused
+
+The experience should resemble a luxury beauty concierge rather than a booking application.
+
+## Color Mapping
+
+Background
+#FFF3E0
+
+Secondary Background
+#FFE0B2
+
+Cards
+#FFFFFF
+
+Primary Button
+#D4A373
+
+Primary Button Text
+#3E2723
+
+Secondary Button
+#FFE0B2
+
+Headings
+#3E2723
+
+Body Text
+#3E2723
+
+Secondary Text
+#8D6E63
+
+Beauty Score
+#D4A373
+
+AI Recommendation Cards
+#FFE0B2
+
+Membership Cards
+Use gradient based on:
+#D4A373 → #FFE0B2
+
+Navigation Active
+#D4A373
+
+Navigation Inactive
+#8D6E63
+
+Borders
+rgba(62,39,35,0.08)
+
+AI Assistant Messages
+#FFE0B2
+
+User Messages
+#FFFFFF
+
+Customer App should visually emphasize:
+
+* Beauty Score
+* AI Insights
+* Beauty Journey
+* Membership
+* Rewards
+
+Gold should be the dominant accent color.
+
+---
+
+# STAFF APP THEME
+
+Staff App should feel:
+
+* Professional
+* Intelligent
+* Operational
+* AI-powered
+* Data-driven
+
+The experience should resemble an AI copilot for salon professionals.
+
+## Color Mapping
+
+Background
+#FFF3E0
+
+Cards
+#FFFFFF
+
+Primary Button
+#3E2723
+
+Primary Button Text
+#FFFFFF
+
+Secondary Button
+#FFE0B2
+
+Headings
+#3E2723
+
+Body Text
+#3E2723
+
+Secondary Text
+#8D6E63
+
+Dashboard Metrics
+#3E2723
+
+Revenue Metrics
+#D4A373
+
+AI Insights Panels
+#FFE0B2
+
+Customer Intelligence Cards
+#FFE0B2
+
+Selected Customer
+#D4A373
+
+Navigation Active
+#3E2723
+
+Navigation Inactive
+#8D6E63
+
+Borders
+rgba(62,39,35,0.08)
+
+Staff App should visually emphasize:
+
+* Customer Intelligence
+* AI Recommendations
+* Revenue Opportunities
+* Consultation Studio
+* Operational Insights
+
+Dark Brown should be the dominant accent color.
+
+---
+
+# Visual Relationship Between Apps
+
+Both applications must clearly belong to the same SEENE ecosystem.
+
+Customer App:
+Luxury Gold First
+
+Staff App:
+Dark Brown First
+
+Shared Brand Elements:
+
+* Same typography
+* Same card style
+* Same spacing system
+* Same iconography
+* Same luxury aesthetic
+
+Users should immediately recognize they are part of the same AI Native Beauty Platform while still understanding the difference between customer-facing and staff-facing experiences.
+
+Customer App = Beauty Journey
+
+Staff App = AI Intelligence
