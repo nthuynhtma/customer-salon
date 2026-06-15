@@ -10,6 +10,7 @@ import {
   CormorantGaramond_700Bold,
 } from "@expo-google-fonts/cormorant-garamond";
 import { useFonts } from "expo-font";
+import { Feather } from "@expo/vector-icons";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -95,6 +96,7 @@ export default function RootLayout() {
     CormorantGaramond_400Regular,
     CormorantGaramond_600SemiBold,
     CormorantGaramond_700Bold,
+    ...Feather.font,
   });
 
   useEffect(() => {
