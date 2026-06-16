@@ -14,9 +14,12 @@
       "backgroundColor": "#FFFFFF"
     },
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "ai.seene.beautyapp"
     },
-    "android": {},
+    "android": {
+      "package": "ai.seene.beautyapp"
+    },
     "web": {
       "favicon": "./assets/images/icon.png"
     },
