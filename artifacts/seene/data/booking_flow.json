@@ -1,0 +1,57 @@
+{
+  "table": "booking_flow",
+  "schema": {
+    "note": "Captures AI-generated booking flow metadata shown during the booking UX. In production these would be computed at booking time and persisted per booking session.",
+    "bookingSessionId": "string (primary key)",
+    "userId": "string (foreign key → users.id)",
+    "serviceId": "string (foreign key → services.id)",
+    "upsell": {
+      "service": "string",
+      "price": "string (human-readable; use decimal + currency code in production)",
+      "metricLabel": "string",
+      "metricDelta": "integer",
+      "revenueDelta": "string (human-readable revenue impact)"
+    },
+    "outcome": {
+      "beautyScoreDelta": "integer",
+      "colorRetentionDelta": "integer"
+    },
+    "beautyTwinInsights": "string[]",
+    "nextMilestone": {
+      "label": "string",
+      "value": "string",
+      "dateLabel": "string",
+      "dateValue": "string"
+    }
+  },
+  "data": [
+    {
+      "bookingSessionId": "bfs_sarah_001",
+      "userId": "sarah",
+      "serviceId": "svc_root_touchup",
+      "upsell": {
+        "service": "Repair Treatment",
+        "price": "AED 180",
+        "metricLabel": "Hair Health",
+        "metricDelta": 12,
+        "revenueDelta": "AED 180"
+      },
+      "outcome": {
+        "beautyScoreDelta": 5,
+        "colorRetentionDelta": 17
+      },
+      "beautyTwinInsights": [
+        "Visits every 6 weeks",
+        "Prefers Anna",
+        "Usually books Friday afternoons",
+        "Color treatment due now"
+      ],
+      "nextMilestone": {
+        "label": "Recommended revisit",
+        "value": "In 6 weeks",
+        "dateLabel": "Expected date",
+        "dateValue": "August 2"
+      }
+    }
+  ]
+}

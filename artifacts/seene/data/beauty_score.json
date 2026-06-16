@@ -1,0 +1,36 @@
+{
+  "table": "beauty_score",
+  "schema": {
+    "id": "string (primary key, generated)",
+    "userId": "string (foreign key → users.id)",
+    "overall": "integer (0–100)",
+    "recordedAt": "timestamp",
+    "breakdown": [
+      {
+        "label": "string",
+        "score": "integer (0–100)",
+        "color": "string (hex color)"
+      }
+    ],
+    "aiInsightMessage": "string",
+    "aiInsightAction": "string",
+    "aiInsightUrgency": "enum: low | medium | high"
+  },
+  "data": [
+    {
+      "id": "bs_sarah_001",
+      "userId": "sarah",
+      "overall": 84,
+      "recordedAt": "2025-06-16T00:00:00Z",
+      "breakdown": [
+        { "label": "Hair Health", "score": 88, "color": "#D4A373" },
+        { "label": "Hydration", "score": 82, "color": "#A9763F" },
+        { "label": "Color Retention", "score": 80, "color": "#8D6E63" },
+        { "label": "Maintenance", "score": 86, "color": "#E6C9A8" }
+      ],
+      "aiInsightMessage": "Your color retention is starting to fade.",
+      "aiInsightAction": "Book a touch-up within 7 days to restore vibrancy.",
+      "aiInsightUrgency": "high"
+    }
+  ]
+}

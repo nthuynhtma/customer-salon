@@ -1,0 +1,77 @@
+{
+  "table": "appointments",
+  "schema": {
+    "id": "string (primary key)",
+    "userId": "string (foreign key → users.id)",
+    "service": "string",
+    "date": "string (human-readable; use ISO 8601 date in production)",
+    "time": "string (human-readable; use ISO 8601 datetime in production)",
+    "stylist": "string",
+    "branch": "string",
+    "status": "enum: upcoming | completed | cancelled",
+    "notes": "string (nullable, for completed appointments)",
+    "results": "string (nullable, for completed appointments)"
+  },
+  "data": [
+    {
+      "id": "apt1",
+      "userId": "sarah",
+      "service": "Color Refresh",
+      "date": "June 20",
+      "time": "3:00 PM",
+      "stylist": "Anna",
+      "branch": "Dubai Marina",
+      "status": "upcoming",
+      "notes": null,
+      "results": null
+    },
+    {
+      "id": "1",
+      "userId": "sarah",
+      "service": "Hair Coloring",
+      "date": "May 1, 2025",
+      "time": null,
+      "stylist": "Anna",
+      "branch": "Dubai Marina",
+      "status": "completed",
+      "notes": "Added cool brown balayage highlights with toning.",
+      "results": "Excellent vibrancy, +8 color retention score."
+    },
+    {
+      "id": "2",
+      "userId": "sarah",
+      "service": "Repair Treatment",
+      "date": "March 10, 2025",
+      "time": null,
+      "stylist": "Anna",
+      "branch": "Dubai Marina",
+      "status": "completed",
+      "notes": "Deep conditioning and Olaplex protein treatment.",
+      "results": "Improved elasticity by 30%, ends significantly healthier."
+    },
+    {
+      "id": "3",
+      "userId": "sarah",
+      "service": "Color Refresh",
+      "date": "January 20, 2025",
+      "time": null,
+      "stylist": "Anna",
+      "branch": "Dubai Marina",
+      "status": "completed",
+      "notes": "Toning treatment to enhance and restore cool brown tones.",
+      "results": "Restored vibrancy and shine, +5 hydration score."
+    },
+    {
+      "id": "4",
+      "userId": "sarah",
+      "service": "Scalp Treatment",
+      "date": "November 5, 2024",
+      "time": null,
+      "stylist": "Anna",
+      "branch": "Dubai Marina",
+      "status": "completed",
+      "notes": "Hydrating scalp mask and gentle exfoliation.",
+      "results": "Improved scalp health, reduced dryness."
+    }
+  ]
+}

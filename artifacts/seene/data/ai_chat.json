@@ -1,0 +1,49 @@
+{
+  "table": "ai_chat",
+  "schema": {
+    "recordType": "enum: initial_ai_message | initial_booking_message | canned_response",
+    "id": "string (primary key)",
+    "role": "enum: user | assistant (present when recordType is initial_ai_message or initial_booking_message)",
+    "text": "string (present when recordType is initial_ai_message or initial_booking_message)",
+    "trigger": "string (present when recordType is canned_response — exact user prompt)",
+    "response": "string (present when recordType is canned_response — AI response text)"
+  },
+  "data": [
+    {
+      "recordType": "initial_ai_message",
+      "id": "0",
+      "role": "assistant",
+      "text": "Hello Sarah! I've analysed your beauty profile. Your color retention is at 80% — I recommend a touch-up within 7 days. How can I help you today?"
+    },
+    {
+      "recordType": "initial_booking_message",
+      "id": "b1",
+      "role": "assistant",
+      "text": "Hi Sarah! I'm your personal booking assistant. I already know your preferences — Anna, Dubai Marina, Friday afternoons. What would you like to book?"
+    },
+    {
+      "recordType": "canned_response",
+      "id": "cr_1",
+      "trigger": "What should I do for my hair this month?",
+      "response": "Based on your profile, I recommend a Root Touch-Up and Deep Hydration Treatment this month. Your last coloring was 45 days ago and your hydration score is at 82%, below the optimal threshold. Anna is available Friday afternoons at Dubai Marina — shall I book you in?"
+    },
+    {
+      "recordType": "canned_response",
+      "id": "cr_2",
+      "trigger": "Recommend a treatment.",
+      "response": "For your hair type — Cool Brown with dry ends — I recommend the Olaplex Bonding Treatment paired with a Scalp Hydration Mask. This addresses your low hydration score and protects your color investment. Estimated time: 75 minutes. Price: AED 280."
+    },
+    {
+      "recordType": "canned_response",
+      "id": "cr_3",
+      "trigger": "How can I improve my beauty score?",
+      "response": "Your current score is 84/100. To reach 90+, focus on three things: book your overdue color touch-up (+4 pts), add a weekly at-home hydration mask (+2 pts), and use heat protection before styling (+2 pts). I can book your touch-up right now if you'd like."
+    },
+    {
+      "recordType": "canned_response",
+      "id": "cr_4",
+      "trigger": "Which products should I use?",
+      "response": "For Cool Brown hair with dry ends, I recommend: Olaplex No.3 Hair Perfector (weekly), Redken Color Extend Shampoo & Conditioner (daily), and Moroccanoil Treatment Oil for styling. These will noticeably improve your hydration and color retention scores."
+    }
+  ]
+}

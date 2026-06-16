@@ -1,0 +1,25 @@
+{
+  "table": "rewards",
+  "schema": {
+    "recordType": "enum: catalog | userProgress",
+    "id": "string (primary key; present for catalog records)",
+    "title": "string (present when recordType is catalog)",
+    "pointsCost": "integer (present when recordType is catalog)",
+    "icon": "enum: droplet | shopping-bag | award | star (present when recordType is catalog)",
+    "available": "boolean (present when recordType is catalog)",
+    "userId": "string (foreign key → users.id; present when recordType is userProgress)",
+    "label": "string (metric name, e.g. Hair Health; present when recordType is userProgress)",
+    "before": "integer (score before treatment; present when recordType is userProgress)",
+    "after": "integer (score after treatment; present when recordType is userProgress)",
+    "unit": "string (display unit, e.g. /100; present when recordType is userProgress)"
+  },
+  "data": [
+    { "recordType": "catalog", "id": "1", "title": "Free Hair Treatment", "pointsCost": 5000, "icon": "droplet", "available": true },
+    { "recordType": "catalog", "id": "2", "title": "Product Voucher", "pointsCost": 3000, "icon": "shopping-bag", "available": true },
+    { "recordType": "catalog", "id": "3", "title": "VIP Upgrade", "pointsCost": 8000, "icon": "award", "available": true },
+    { "recordType": "catalog", "id": "4", "title": "Exclusive Event Access", "pointsCost": 10000, "icon": "star", "available": false },
+    { "recordType": "userProgress", "userId": "sarah", "label": "Hair Health", "before": 70, "after": 84, "unit": "/100" },
+    { "recordType": "userProgress", "userId": "sarah", "label": "Hydration", "before": 65, "after": 82, "unit": "/100" },
+    { "recordType": "userProgress", "userId": "sarah", "label": "Color Retention", "before": 72, "after": 89, "unit": "/100" }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "table": "services",
+  "schema": {
+    "id": "string (primary key, generated)",
+    "name": "string",
+    "duration": "string (human-readable; use minutes integer in production)",
+    "price": "string (human-readable; use decimal + currency code in production)",
+    "stylist": "string (nullable)",
+    "branch": "string (nullable)",
+    "matchScore": "integer (0–100, AI-generated for a specific user)",
+    "matchUserId": "string (foreign key → users.id, nullable — only set when matchScore is user-specific)",
+    "matchReason": "string (nullable)",
+    "bookingConfidence": "integer (0–100, nullable)",
+    "bookingReason": "string (nullable)",
+    "expectedOutcome": {
+      "beautyScoreBefore": "integer (nullable)",
+      "beautyScoreAfter": "integer (nullable)",
+      "colorRetentionBefore": "integer (nullable)",
+      "colorRetentionAfter": "integer (nullable)"
+    },
+    "bookingWhyFactors": [
+      {
+        "label": "string",
+        "value": "string"
+      }
+    ]
+  },
+  "data": [
+    {
+      "id": "svc_root_touchup",
+      "name": "Root Touch-Up",
+      "duration": "90 minutes",
+      "price": "AED 350",
+      "stylist": "Anna",
+      "branch": "Dubai Marina",
+      "matchScore": 95,
+      "matchUserId": "sarah",
+      "matchReason": "45 days since your last coloring session.",
+      "bookingConfidence": 92,
+      "bookingReason": "Your color retention has dropped to 65. A Root Touch-Up is recommended within 7 days.",
+      "expectedOutcome": {
+        "beautyScoreBefore": 84,
+        "beautyScoreAfter": 89,
+        "colorRetentionBefore": 65,
+        "colorRetentionAfter": 82
+      },
+      "bookingWhyFactors": [
+        { "label": "Last color treatment", "value": "45 days ago" },
+        { "label": "Color Retention score", "value": "65 / 100" },
+        { "label": "Usual revisit cycle", "value": "Every 6 weeks" },
+        { "label": "AI Confidence", "value": "92%" }
+      ]
+    }
+  ]
+}
